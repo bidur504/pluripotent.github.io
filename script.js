@@ -223,6 +223,28 @@ if (mentorGrid) {
       renderMentors();
     });
   });
+  // Keep each mentor's details on screen; Escape hides them.
+  cards.forEach((card) => {
+    const bio = card.querySelector('.mentor-bio');
+    if (!bio) return;
+    const place = () => {
+      const box = card.getBoundingClientRect();
+      const half = bio.offsetWidth / 2;
+      const centre = box.left + box.width / 2;
+      const margin = 12;
+      const headerSpace = 84;
+      const left = Math.max(0, margin - (centre - half));
+      const right = Math.min(0, document.documentElement.clientWidth - margin - (centre + half));
+      bio.style.setProperty('--shift', `${left || right}px`);
+      card.classList.toggle('bio-below', box.top - bio.offsetHeight - margin < headerSpace);
+      card.classList.remove('bio-closed');
+    };
+    card.addEventListener('mouseenter', place);
+    card.addEventListener('focus', place);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') cards.forEach((card) => card.classList.add('bio-closed'));
+  });
   moreBtn.addEventListener('click', () => {
     expanded = !expanded;
     renderMentors();
