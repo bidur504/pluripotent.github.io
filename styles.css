@@ -499,6 +499,23 @@ html:not(.js) .filters { display: none; }
 .mentor-card:hover img { transform: scale(1.05); box-shadow: 0 0 0 3px var(--accent); }
 .mentor-card h3 { margin-bottom: 3px; font-size: .95rem; line-height: 1.3; }
 .mentor-card p { margin: 0; font-size: .82rem; line-height: 1.4; color: var(--muted); }
+/* Details shown on hover, tap or keyboard focus. script.js sets --shift and .bio-below to keep them on screen. */
+.mentor-card { position: relative; }
+.mentor-card:hover, .mentor-card:focus { z-index: 5; }
+.mentor-bio {
+  position: absolute; bottom: calc(100% + 12px); left: 50%;
+  width: 250px; padding: 12px 14px;
+  font-size: .82rem; line-height: 1.5; text-align: left;
+  color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: var(--shadow);
+  transform: translateX(calc(-50% + var(--shift, 0px)));
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .2s ease, visibility .2s;
+}
+.mentor-card.bio-below .mentor-bio { top: calc(100% + 8px); bottom: auto; }
+.mentor-card:hover .mentor-bio, .mentor-card:focus .mentor-bio { opacity: 1; visibility: visible; }
+.mentor-card.bio-closed .mentor-bio { opacity: 0; visibility: hidden; }
 .show-more-wrap { text-align: center; margin-top: 30px; }
 @media (prefers-reduced-motion: no-preference) {
   .mentor-card.is-new { animation: pop-in .4s var(--ease) backwards; }
