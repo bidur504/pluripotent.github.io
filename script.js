@@ -195,30 +195,21 @@ if (rotator && !reducedMotion) {
 /* ---------- Mentor filter ---------- */
 const mentorGrid = document.getElementById('mentorGrid');
 if (mentorGrid) {
-  const COLLAPSED_COUNT = 12;
   const cards = [...mentorGrid.children];
   const filters = [...document.querySelectorAll('#mentorFilters .filter')];
-  const moreBtn = document.getElementById('mentorMore');
   let activeFilter = 'all';
-  let expanded = false;
 
   function renderMentors() {
-    const matches = cards.filter((card) => activeFilter === 'all' || card.dataset.group === activeFilter);
-    const shown = expanded ? matches : matches.slice(0, COLLAPSED_COUNT);
     cards.forEach((card) => {
-      const show = shown.includes(card);
+      const show = activeFilter === 'all' || card.dataset.group === activeFilter;
       card.classList.toggle('is-new', show && card.hidden);
       card.hidden = !show;
     });
-    moreBtn.hidden = matches.length <= COLLAPSED_COUNT;
-    moreBtn.setAttribute('aria-expanded', String(expanded));
-    moreBtn.textContent = expanded ? 'Show fewer mentors' : `Show all ${matches.length} mentors`;
   }
 
   filters.forEach((button) => {
     button.addEventListener('click', () => {
       activeFilter = button.dataset.filter;
-      expanded = false;
       filters.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
       renderMentors();
     });
@@ -244,10 +235,6 @@ if (mentorGrid) {
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') cards.forEach((card) => card.classList.add('bio-closed'));
-  });
-  moreBtn.addEventListener('click', () => {
-    expanded = !expanded;
-    renderMentors();
   });
   renderMentors();
 }
